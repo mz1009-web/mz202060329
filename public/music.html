@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐 - 铭泽的空间</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#88c9a1',
+            secondary: '#ffb7c5'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/journal-style.css">
+  <style>
+    .nav-item.active { color: #88c9a1; font-weight: 600; }
+    .dark .nav-item.active { color: #a8dcb9; }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+  <div class="fixed top-4 right-4 z-50 flex gap-3">
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" title="添加内容">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg overflow-hidden hover:ring-2 hover:ring-primary transition-all duration-300" title="个人中心">
+      <img src="https://ui-avatars.com/api/?name=访客&background=random" alt="头像" class="w-full h-full object-cover">
+    </button>
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" title="设置">
+      <i class="fas fa-cog"></i>
+    </button>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 py-20">
+    <!-- 播放器区域 -->
+    <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl p-8 shadow-lg mb-8">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="w-48 h-48 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-6xl text-white"></i>
+        </div>
+        <div class="flex-1 text-center md:text-left">
+          <h2 id="currentTrack" class="text-2xl font-bold text-white mb-2">未播放</h2>
+          <p id="currentArtist" class="text-white text-opacity-80 mb-4">-</p>
+          <div class="flex items-center justify-center md:justify-start gap-4">
+            <button onclick="prevTrack()" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all">
+              <i class="fas fa-step-backward text-white"></i>
+            </button>
+            <button id="playPauseBtn" onclick="togglePlay()" class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform">
+              <i class="fas fa-play text-primary text-xl"></i>
+            </button>
+            <button onclick="nextTrack()" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all">
+              <i class="fas fa-step-forward text-white"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 歌曲列表 -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">歌曲列表</h2>
+      <div id="musicList" class="space-y-3">
+        <p class="text-gray-500 dark:text-gray-400 text-center py-8">加载中...</p>
+      </div>
+    </div>
+  </div>
+
+    <!-- 底部固定导航栏 - 8 列（不含简历作品集） -->
+  <nav class="fixed bottom-0 left-0 right-0 bottom-nav z-40">
+    <div class="max-w-7xl mx-auto px-2">
+      <div class="grid grid-cols-8 gap-1" id="navContainer">
+        <a href="/" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-home"></i><span class="hidden md:inline ml-1">首页</span>
+        </a>
+        <a href="/schedule" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-calendar"></i><span class="hidden md:inline ml-1">日程</span>
+        </a>
+        <a href="/moments" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-comment"></i><span class="hidden md:inline ml-1">动态</span>
+        </a>
+        <a href="/music" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-music"></i><span class="hidden md:inline ml-1">音乐</span>
+        </a>
+        <a href="/hiking" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-hiking"></i><span class="hidden md:inline ml-1">徒步</span>
+        </a>
+        <a href="/album" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-image"></i><span class="hidden md:inline ml-1">相册</span>
+        </a>
+        <a href="/documents" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-file"></i><span class="hidden md:inline ml-1">文档</span>
+        </a>
+        <a href="/guestbook" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300">
+          <i class="fas fa-book"></i><span class="hidden md:inline ml-1">留言板</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>

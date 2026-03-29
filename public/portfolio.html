@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 - 铭泽的空间</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#88c9a1',
+            secondary: '#ffb7c5'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/journal-style.css">
+  <style>
+    .nav-item.active { color: #88c9a1; font-weight: 600; }
+    .dark .nav-item.active { color: #a8dcb9; }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+  <div class="fixed top-4 right-4 z-50 flex gap-3">
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" title="添加内容">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg overflow-hidden hover:ring-2 hover:ring-primary transition-all duration-300" title="个人中心">
+      <img src="https://ui-avatars.com/api/?name=铭泽&background=10b981&color=fff" alt="头像" class="w-full h-full object-cover">
+    </button>
+    <button class="w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" title="设置">
+      <i class="fas fa-cog"></i>
+    </button>
+  </div>
+
+  <div id="loginRequired" class="hidden max-w-6xl mx-auto px-4 py-20">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-12 shadow-lg text-center">
+      <div class="w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-lock text-4xl text-white"></i>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-4">需要登录</h1>
+      <p class="text-gray-600 dark:text-gray-400 mb-8">这是一个私密页面，仅管理员可以查看</p>
+      <button onclick="openModal('login')" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-green-600 transition-colors">
+        <i class="fas fa-sign-in-alt mr-2"></i>登录查看
+      </button>
+    </div>
+  </div>
+
+  <div id="portfolioContent" class="hidden max-w-6xl mx-auto px-4 py-20">
+    <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-8 text-center">我的作品集</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 项目 1 -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+          <i class="fas fa-laptop-code text-6xl text-white"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">个人空间网站</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            使用现代技术栈开发的个人网站，包含日程管理、动态分享、音乐播放等功能
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">HTML5</span>
+            <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">CSS3</span>
+            <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">JavaScript</span>
+            <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Node.js</span>
+          </div>
+          <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-green-600 transition-colors">
+            <i class="fas fa-external-link-alt mr-2"></i>查看详情
+          </button>
+        </div>
+      </div>
+
+      <!-- 项目 2 -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <i class="fas fa-mobile-alt text-6xl text-white"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">移动应用开发</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            跨平台移动应用，提供流畅的用户体验和丰富的功能
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">React Native</span>
+            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">TypeScript</span>
+          </div>
+          <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-green-600 transition-colors">
+            <i class="fas fa-external-link-alt mr-2"></i>查看详情
+          </button>
+        </div>
+      </div>
+
+      <!-- 项目 3 -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-orange-400 to-pink-600 flex items-center justify-center">
+          <i class="fas fa-palette text-6xl text-white"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">UI/UX 设计作品</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            精心设计的用户界面和体验，注重细节和美感
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-orange-500 text-white text-sm rounded-full">Figma</span>
+            <span class="px-3 py-1 bg-orange-500 text-white text-sm rounded-full">Design</span>
+          </div>
+          <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-green-600 transition-colors">
+            <i class="fas fa-external-link-alt mr-2"></i>查看详情
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-lg border-t border-gray-200 dark:border-gray-700 z-40">
+    <div class="max-w-7xl mx-auto px-2">
+      <div class="grid grid-cols-10 gap-1">
+        <a href="/" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-home"></i><span class="hidden md:inline ml-1">首页</span></a>
+        <a href="/schedule" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-calendar"></i><span class="hidden md:inline ml-1">日程</span></a>
+        <a href="/moments" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-comment"></i><span class="hidden md:inline ml-1">动态</span></a>
+        <a href="/music" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-music"></i><span class="hidden md:inline ml-1">音乐</span></a>
+        <a href="/hiking" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-hiking"></i><span class="hidden md:inline ml-1">徒步</span></a>
+        <a href="/album" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-image"></i><span class="hidden md:inline ml-1">相册</span></a>
+        <a href="/documents" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-file"></i><span class="hidden md:inline ml-1">文档</span></a>
+        <a href="/resume" class="nav-item py-3 text-center text-gray-400 dark:text-gray-500 cursor-not-allowed"><i class="fas fa-user"></i><span class="hidden md:inline ml-1">简历</span></a>
+        <a href="/portfolio" class="nav-item active py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-briefcase"></i><span class="hidden md:inline ml-1">作品集</span></a>
+        <a href="/guestbook" class="nav-item py-3 text-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i class="fas fa-book"></i><span class="hidden md:inline ml-1">留言板</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/portfolio.js"></script>
+</body>
+</html>

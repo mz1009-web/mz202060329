@@ -1,0 +1,491 @@
+/**
+ * 手账风格主题样式 - 参考图版本
+ * 简洁干净、清晰边框、统一字体、精致排版
+ */
+
+/* 主题色 - 根据参考图调整 */
+:root {
+  /* 主色调 - 清新的绿色 */
+  --primary-color: #4CAF50;
+  --primary-light: #81C784;
+  --primary-dark: #388E3C;
+  
+  /* 辅助色 - 温暖的配色 */
+  --accent-pink: #FFB7C5;
+  --accent-peach: #FFDAC1;
+  --accent-lavender: #E6E6FA;
+  --accent-yellow: #FFF9C4;
+  --accent-blue: #B3E5FC;
+  
+  /* 背景色 - 干净的浅色 */
+  --bg-warm: #FAFAFA;
+  --bg-paper: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-cream: #FFFDF5;
+  
+  /* 文字色 */
+  --text-main: #333333;
+  --text-light: #666666;
+  --text-muted: #999999;
+  
+  /* 边框色 - 清晰的深色边框 */
+  --border-light: #E0E0E0;
+  --border-medium: #BDBDBD;
+  --border-dark: #212121;
+  
+  /* 阴影 - 轻微阴影 */
+  --shadow-sm: 2px 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 3px 3px 6px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 4px 4px 10px rgba(0, 0, 0, 0.15);
+  --shadow-handwritten: 3px 3px 0 rgba(0, 0, 0, 0.08);
+  
+  /* 圆角 - 小圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* 深色模式 */
+.dark {
+  --primary-color: #6ab38a;
+  --primary-light: #88c9a1;
+  --bg-warm: #2d2d2d;
+  --bg-paper: #333333;
+  --bg-card: #3a3a3a;
+  --text-main: #e0e0e0;
+  --text-light: #b0b0b0;
+  --border-light: #4a4a4a;
+  --border-medium: #5a5a5a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* 全局样式 - 统一字体 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "微软雅黑", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-warm);
+  color: var(--text-main);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 统一标题字体 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.75em;
+  color: var(--text-main);
+}
+
+/* 统一正文字体 */
+p, span, div {
+  font-family: inherit;
+}
+
+/* 手写风格字体（仅用于特殊标题） */
+.handwritten {
+  font-family: "Comic Sans MS", "Chalkboard SE", "STKaiti", "楷体", cursive;
+  font-weight: 500;
+}
+
+/* 卡片样式 - 手账风格 */
+.bg-white, .dark .bg-gray-800 {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+/* 按钮样式 */
+button, .btn {
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 主按钮 */
+.bg-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%) !important;
+  border-radius: var(--radius-md);
+}
+
+.bg-primary:hover {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%) !important;
+}
+
+/* 输入框样式 */
+input, textarea, select {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-light);
+  background: var(--bg-paper);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(136, 201, 161, 0.2);
+}
+
+/* 头像样式 */
+.rounded-full {
+  border-radius: var(--radius-full);
+  border: 3px solid var(--border-light);
+}
+
+/* 导航栏样式 */
+nav {
+  background: var(--bg-card) !important;
+  border-top: 2px solid var(--border-light);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* 导航项 */
+.nav-item {
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  background: var(--bg-warm);
+  transform: translateY(-2px);
+}
+
+.nav-item.active {
+  color: var(--primary-color) !important;
+  background: rgba(136, 201, 161, 0.1);
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 渐变背景 */
+.bg-gradient-to-br {
+  border-radius: var(--radius-lg);
+}
+
+/* 模态框 */
+.rounded-2xl {
+  border-radius: var(--radius-xl);
+}
+
+/* 下拉菜单 */
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+
+/* 图片样式 */
+img {
+  border-radius: var(--radius-md);
+}
+
+/* 特殊效果 - 纸张质感 */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23e8e0d5' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* 装饰元素 - 胶带效果 */
+.tape-effect {
+  position: relative;
+}
+
+.tape-effect::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(232, 224, 213, 0.5);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 手写字体效果（用于标题） */
+.handwritten {
+  font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+}
+
+/* 柔和的动画效果 */
+@keyframes gentle-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-fade-in {
+  animation: gentle-fade 0.5s ease-out;
+}
+
+.animate-pulse-gentle {
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-warm);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* 选择文字高亮 */
+::selection {
+  background: var(--primary-light);
+  color: var(--text-main);
+}
+
+::-moz-selection {
+  background: var(--primary-light);
+  color: var(--text-main);
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+  }
+}
+
+/* 卡片容器 - 参考图风格 */
+.journal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-handwritten);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.journal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 便签卡片效果 - 简化版本 */
+.sticky-note {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.sticky-note:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* 胶带效果 - 简化 */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 拍立得相框 - 简化版本 */
+.polaroid {
+  background: white;
+  padding: 8px 8px 30px 8px;
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.polaroid:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border-light);
+}
+
+/* 手绘风格按钮 */
+.handwritten-btn {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--border-dark);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.handwritten-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--border-dark);
+}
+
+.handwritten-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--border-dark);
+}
+
+/* 顶部工具栏图标 */
+.top-toolbar-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 0 var(--border-dark);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.top-toolbar-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--border-dark);
+}
+
+.top-toolbar-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--border-dark);
+}
+
+/* 底部导航栏 - 手账风格 */
+.bottom-nav {
+  background: var(--bg-card);
+  border-top: 2px solid var(--border-dark);
+  box-shadow: 0 -2px 8px rgba(60, 50, 40, 0.1);
+}
+
+.bottom-nav .nav-item {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.bottom-nav .nav-item:hover {
+  background: var(--bg-cream);
+  border-color: var(--border-light);
+}
+
+.bottom-nav .nav-item.active {
+  background: var(--primary-light);
+  border-color: var(--border-dark);
+  box-shadow: 2px 2px 0 var(--border-dark);
+}
+
+/* 卡片容器 - 手账风格 */
+.journal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-handwritten);
+  position: relative;
+  overflow: hidden;
+}
+
+.journal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--primary-light) 0%, 
+    var(--accent-peach) 50%, 
+    var(--accent-pink) 100%);
+}
+
+/* 装饰性元素 */
+.decorative-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--border-dark);
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 4px;
+}
+
+/* 文字高亮效果 */
+.highlight {
+  background: linear-gradient(transparent 60%, var(--accent-yellow) 60%);
+  padding: 2px 4px;
+}
+
+/* 波浪边框效果 */
+.wavy-border {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  overflow: visible;
+}
+
+.wavy-border::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cpath d='M0 4 Q 30 0, 60 4 T 120 4' stroke='%233d3d3d' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 120px 8px;
+}

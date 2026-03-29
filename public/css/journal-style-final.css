@@ -1,0 +1,351 @@
+/**
+ * 手账风格主题样式 - 最终版本
+ * 温暖、可爱、清晰边框、马卡龙配色
+ */
+
+/* 主题色 - 真正的手账风格 */
+:root {
+  /* 主色调 - 清新的绿色 */
+  --primary-color: #4CAF50;
+  --primary-light: #81C784;
+  --primary-dark: #388E3C;
+  
+  /* 马卡龙辅助色 */
+  --macaron-yellow: #FFF9C4;   /* 温暖黄 */
+  --macaron-pink: #FFB7C5;     /* 温柔粉 */
+  --macaron-blue: #B3E5FC;     /* 天空蓝 */
+  --macaron-green: #C8E6C9;    /* 自然绿 */
+  --macaron-purple: #E1BEE7;   /* 薰衣草紫 */
+  --macaron-peach: #FFDAC1;    /* 蜜桃色 */
+  
+  /* 背景色 - 温暖的米白色 */
+  --bg-warm: #FFFEF7;          /* 温暖米白 */
+  --bg-paper: #FFFFFF;         /* 纯白 */
+  --bg-card: #FFFFFF;          /* 卡片白 */
+  --bg-cream: #FFFDF5;         /* 奶油色 */
+  
+  /* 文字色 */
+  --text-main: #333333;        /* 主要文字 */
+  --text-light: #666666;       /* 次要文字 */
+  --text-muted: #999999;       /* 弱化文字 */
+  
+  /* 边框色 - 清晰的深色 */
+  --border-light: #E0E0E0;
+  --border-medium: #BDBDBD;
+  --border-dark: #212121;      /* 深黑边框 */
+  
+  /* 阴影 - 手账风格硬阴影 */
+  --shadow-sm: 2px 2px 0 rgba(33, 33, 33, 0.08);
+  --shadow-md: 3px 3px 0 rgba(33, 33, 33, 0.12);
+  --shadow-lg: 4px 4px 0 rgba(33, 33, 33, 0.15);
+  --shadow-handwritten: 3px 3px 0 rgba(33, 33, 33, 0.08);
+  
+  /* 圆角 - 小圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* 深色模式 */
+.dark {
+  --primary-color: #66BB6A;
+  --primary-light: #81C784;
+  --bg-warm: #2D2D2D;
+  --bg-paper: #333333;
+  --bg-card: #3A3A3A;
+  --bg-cream: #404040;
+  --text-main: #E0E0E0;
+  --text-light: #B0B0B0;
+  --border-light: #555555;
+  --border-medium: #666666;
+  --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  --shadow-lg: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* 全局样式 - 统一字体 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "微软雅黑", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-warm);
+  background-image: 
+    linear-gradient(rgba(200, 200, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 200, 200, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-main);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 统一标题字体 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.75em;
+  color: var(--text-main);
+}
+
+/* 统一正文字体 */
+p, span, div {
+  font-family: inherit;
+}
+
+/* 手写风格字体（仅用于特殊标题） */
+.handwritten {
+  font-family: "STKaiti", "楷体", "KaiTi", cursive;
+  font-weight: 500;
+}
+
+/* 卡片样式 */
+.bg-white, .dark .bg-gray-800 {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-dark);
+}
+
+/* 按钮样式 */
+button, .btn {
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  font-weight: 500;
+  border: 2px solid var(--border-dark);
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 主按钮 */
+.bg-primary {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-dark);
+}
+
+.bg-primary:hover {
+  background: var(--primary-dark) !important;
+}
+
+/* 输入框样式 */
+input, textarea, select {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-medium);
+  background: var(--bg-paper);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* 头像样式 */
+.rounded-full {
+  border-radius: var(--radius-full);
+  border: 3px solid var(--border-light);
+}
+
+/* 导航栏样式 */
+nav {
+  background: var(--bg-card) !important;
+  border-top: 2px solid var(--border-dark);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* 导航项 */
+.nav-item {
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: var(--bg-cream);
+}
+
+.nav-item.active {
+  color: var(--primary-color) !important;
+  background: var(--macaron-green);
+  border: 2px solid var(--border-dark);
+  box-shadow: 2px 2px 0 rgba(33, 33, 33, 0.1);
+}
+
+/* 卡片容器 - 手账风格 */
+.journal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-handwritten);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.journal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 便签卡片效果 */
+.sticky-note {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.sticky-note:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* 胶带效果 */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 拍立得相框 */
+.polaroid {
+  background: white;
+  padding: 8px 8px 30px 8px;
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.polaroid:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border-light);
+}
+
+/* 顶部工具栏按钮 */
+.top-toolbar-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.top-toolbar-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 底部导航栏 */
+.bottom-nav {
+  background: var(--bg-card);
+  border-top: 2px solid var(--border-dark);
+  box-shadow: 0 -2px 8px rgba(33, 33, 33, 0.1);
+}
+
+/* 日历样式 */
+.calendar-container {
+  background: var(--bg-card);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.calendar-day {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  min-height: 80px;
+  transition: all 0.2s ease;
+}
+
+.calendar-day:hover {
+  background: var(--bg-cream);
+  border-color: var(--primary-color);
+}
+
+.calendar-day.today {
+  background: var(--macaron-yellow);
+  border: 2px solid var(--primary-color);
+}
+
+.calendar-day.has-event {
+  background: var(--macaron-blue);
+}
+
+/* 倒计时样式 */
+.countdown-card {
+  background: var(--macaron-pink);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.countdown-days {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-main);
+}
+
+/* 马卡龙色背景类 */
+.bg-macaron-yellow { background: var(--macaron-yellow); }
+.bg-macaron-pink { background: var(--macaron-pink); }
+.bg-macaron-blue { background: var(--macaron-blue); }
+.bg-macaron-green { background: var(--macaron-green); }
+.bg-macaron-purple { background: var(--macaron-purple); }
+.bg-macaron-peach { background: var(--macaron-peach); }
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-warm);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-warm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}

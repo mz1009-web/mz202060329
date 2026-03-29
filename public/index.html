@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>铭泽的空间 - 首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4CAF50',
+            bg: '#FDFBF7'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #FDFBF7;
+      background-image: 
+        linear-gradient(rgba(200, 200, 200, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 200, 200, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    /* 手绘风格卡片 - 参考图风格 */
+    .hand-drawn-card {
+      background: white;
+      border: 3px solid #212121;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 4px 4px 0 rgba(33, 33, 33, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hand-drawn-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0 rgba(33, 33, 33, 0.15);
+    }
+
+    /* 卡片图标 */
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      border: 2px solid #212121;
+    }
+
+    /* 卡片标题 */
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: #333;
+    }
+
+    /* 顶部工具栏按钮 */
+    .toolbar-btn {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border: 2px solid #212121;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 rgba(33, 33, 33, 0.1);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .toolbar-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 rgba(33, 33, 33, 0.15);
+    }
+
+    /* 导航栏 */
+    .bottom-nav {
+      background: white;
+      border-top: 2px solid #212121;
+      box-shadow: 0 -2px 8px rgba(33, 33, 33, 0.1);
+    }
+
+    .nav-item {
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: #F5F5F5;
+    }
+
+    .nav-item.active {
+      background: #C8E6C9;
+      color: #4CAF50;
+      border: 2px solid #212121;
+      box-shadow: 2px 2px 0 rgba(33, 33, 33, 0.1);
+    }
+
+    /* 颜色主题 */
+    .theme-pink .card-icon { background: #FFE4E1; color: #FF69B4; }
+    .theme-blue .card-icon { background: #E6F3FF; color: #4A90E2; }
+    .theme-green .card-icon { background: #E8F5E9; color: #4CAF50; }
+    .theme-purple .card-icon { background: #F3E5F5; color: #9C27B0; }
+    .theme-yellow .card-icon { background: #FFF9C4; color: #FFA000; }
+    .theme-orange .card-icon { background: #FFE0B2; color: #FF6F00; }
+  </style>
+</head>
+<body>
+  <!-- 顶部工具栏 -->
+  <div class="fixed top-4 right-4 z-50 flex gap-3">
+    <button id="refreshBtn" class="toolbar-btn" title="刷新">
+      <i class="fas fa-sync-alt text-gray-700"></i>
+    </button>
+    <button id="addBtn" class="toolbar-btn" title="添加内容">
+      <i class="fas fa-plus text-gray-700"></i>
+    </button>
+    <!-- 添加下拉菜单（仅管理员可见） -->
+    <div id="addDropdown" class="hidden absolute top-12 right-16 bg-white border-2 border-[#212121] rounded-lg shadow-lg py-2 w-40">
+      <button onclick="checkAdminAndOpen('schedule')" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-calendar-plus mr-2"></i>日程
+      </button>
+      <button onclick="checkAdminAndOpen('moment')" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-comment mr-2"></i>动态
+      </button>
+      <button onclick="checkAdminAndOpen('music')" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-music mr-2"></i>音乐
+      </button>
+    </div>
+    
+    <button id="avatarBtn" class="toolbar-btn overflow-hidden p-0" title="个人中心">
+      <img src="https://ui-avatars.com/api/?name=访客&background=random" alt="头像" class="w-full h-full object-cover rounded-md">
+    </button>
+    <div class="w-px h-10 bg-gray-300 my-auto"></div>
+    <button id="settingsBtn" class="toolbar-btn" title="设置">
+      <i class="fas fa-cog text-gray-700"></i>
+    </button>
+    <!-- 设置下拉菜单 -->
+    <div id="settingsDropdown" class="hidden absolute top-12 right-4 bg-white border-2 border-[#212121] rounded-lg shadow-lg py-2 w-48">
+      <button id="themeToggle" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-moon mr-2"></i>切换深色模式
+      </button>
+      <button onclick="toggleEditMode()" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-edit mr-2"></i>编辑模式
+      </button>
+      <button onclick="clearCache()" class="w-full px-4 py-2 text-left hover:bg-gray-100">
+        <i class="fas fa-trash mr-2"></i>清除缓存
+      </button>
+      <div class="border-t border-gray-200 my-1"></div>
+      <div class="px-4 py-2 text-xs text-gray-500">
+        版本：1.0.0
+      </div>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <!-- 标题 -->
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">铭泽的空间</h1>
+
+    <!-- 个人展示区域 - 参考图排版 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <!-- 左侧：大头像 + 名字（固定展示，不可点击） -->
+      <div class="flex flex-col items-center">
+        <div class="hand-drawn-card p-4 transform -rotate-2 hover:rotate-0 transition-transform">
+          <div class="bg-gradient-to-br from-blue-100 to-pink-100 p-6 border-2 border-[#212121] relative">
+            <img id="profileAvatar" src="https://ui-avatars.com/api/?name=铭泽&size=200&background=random" alt="铭泽" class="w-48 h-48 object-cover rounded-lg">
+            <div class="text-center mt-3">
+              <div class="text-sm text-gray-500">2024.01.15</div>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-2xl font-bold handwritten text-gray-800 mt-4">铭泽</h2>
+      </div>
+      
+      <!-- 右侧：内容区域（与头像顶部对齐） -->
+      <div class="md:col-span-2 flex flex-col justify-start">
+        <!-- 黄色大卡片：座右铭/心情 -->
+        <div class="hand-drawn-card theme-yellow py-8 mb-4">
+          <h3 class="text-xl font-bold text-center handwritten editable-text" data-edit-key="motto">思想纯净 做自己</h3>
+        </div>
+        
+        <!-- 蓝色卡片：最近在干嘛 -->
+        <div class="hand-drawn-card theme-blue">
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 rounded-full bg-green-500 mt-1 flex-shrink-0"></div>
+            <div>
+              <div class="text-sm text-gray-500 mb-1">最近在干嘛</div>
+              <p class="text-gray-700 editable-text" data-edit-key="currentStatus">专注当下，享受生活 哈哈</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二排：个人简介和名言 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <!-- 个人简介 -->
+      <div class="hand-drawn-card theme-blue">
+        <h2 class="text-xl font-bold mb-3">个人简介 / 介绍</h2>
+        <p class="text-gray-700 leading-relaxed editable-text" data-edit-key="bio">
+          这里是我的个人简介。我热爱生活，喜欢记录点点滴滴。在这个手账风格的空间里，我分享我的故事、音乐和旅程。
+        </p>
+      </div>
+      
+      <!-- 最近喜欢的话 / 名言 -->
+      <div class="hand-drawn-card theme-purple">
+        <h2 class="text-xl font-bold mb-3">最近喜欢的话 / 名言</h2>
+        <p class="text-gray-700 leading-relaxed text-center italic py-4 editable-text" data-edit-key="quote">
+          "生活不是你活过的样子，而是你记住的样子。"
+        </p>
+      </div>
+    </div>
+
+    <!-- 功能卡片网格 - 参考图排版风格 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 日程 -->
+      <div class="hand-drawn-card theme-blue" onclick="window.location.href='/schedule'">
+        <div class="card-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="card-title">日程</div>
+        <div id="schedulePreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 动态 -->
+      <div class="hand-drawn-card theme-pink" onclick="window.location.href='/moments'">
+        <div class="card-icon">
+          <i class="fas fa-comments"></i>
+        </div>
+        <div class="card-title">动态</div>
+        <div id="momentsPreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 音乐 -->
+      <div class="hand-drawn-card theme-purple" onclick="window.location.href='/music'">
+        <div class="card-icon">
+          <i class="fas fa-music"></i>
+        </div>
+        <div class="card-title">音乐</div>
+        <div id="musicPreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 徒步 -->
+      <div class="hand-drawn-card theme-green" onclick="window.location.href='/hiking'">
+        <div class="card-icon">
+          <i class="fas fa-hiking"></i>
+        </div>
+        <div class="card-title">徒步</div>
+        <div id="hikingPreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 相册 -->
+      <div class="hand-drawn-card theme-yellow" onclick="window.location.href='/album'">
+        <div class="card-icon">
+          <i class="fas fa-images"></i>
+        </div>
+        <div class="card-title">相册</div>
+        <div id="albumPreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 文档 -->
+      <div class="hand-drawn-card theme-blue" onclick="window.location.href='/documents'">
+        <div class="card-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="card-title">文档</div>
+        <div id="documentsPreview" class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待添加</p>
+        </div>
+      </div>
+
+      <!-- 留言板 -->
+      <div class="hand-drawn-card theme-pink" onclick="window.location.href='/guestbook'">
+        <div class="card-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="card-title">留言板</div>
+        <div class="preview-content">
+          <p class="text-sm text-gray-500 text-center py-4">期待留言</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部固定导航栏 -->
+  <nav class="fixed bottom-0 left-0 right-0 bottom-nav z-40">
+    <div class="max-w-7xl mx-auto px-2">
+      <div class="grid grid-cols-8 gap-1" id="navContainer">
+        <a href="/" class="nav-item active py-3 text-center text-gray-600">
+          <i class="fas fa-home"></i>
+          <span class="hidden md:inline ml-1">首页</span>
+        </a>
+        <a href="/schedule" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-calendar"></i>
+          <span class="hidden md:inline ml-1">日程</span>
+        </a>
+        <a href="/moments" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-comment"></i>
+          <span class="hidden md:inline ml-1">动态</span>
+        </a>
+        <a href="/music" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-music"></i>
+          <span class="hidden md:inline ml-1">音乐</span>
+        </a>
+        <a href="/hiking" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-hiking"></i>
+          <span class="hidden md:inline ml-1">徒步</span>
+        </a>
+        <a href="/album" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-image"></i>
+          <span class="hidden md:inline ml-1">相册</span>
+        </a>
+        <a href="/documents" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-file"></i>
+          <span class="hidden md:inline ml-1">文档</span>
+        </a>
+        <a href="/guestbook" class="nav-item py-3 text-center text-gray-600">
+          <i class="fas fa-book"></i>
+          <span class="hidden md:inline ml-1">留言板</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 登录模态框 -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg p-8 max-w-sm w-full m-4 border-2 border-[#212121] shadow-lg">
+      <h3 class="text-2xl font-bold mb-6 text-center handwritten" id="modalTitle">登录</h3>
+      
+      <!-- 登录表单 -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-gray-700 mb-2">用户名</label>
+          <input type="text" id="loginUsername" class="w-full px-4 py-2 border-2 border-[#212121] rounded-lg focus:outline-none focus:border-primary" placeholder="请输入用户名" required>
+        </div>
+        <div>
+          <label class="block text-gray-700 mb-2">密码</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" class="w-full px-4 py-2 border-2 border-[#212121] rounded-lg focus:outline-none focus:border-primary" placeholder="请输入密码" required>
+            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-4">
+          <button type="submit" class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-green-600 border-2 border-[#212121]">登录</button>
+          <button type="button" onclick="closeModal('login')" class="flex-1 bg-gray-200 py-2 rounded-lg hover:bg-gray-300 border-2 border-[#212121]">取消</button>
+        </div>
+        <div class="text-center pt-2">
+          <button type="button" onclick="showRegister()" class="text-primary hover:underline text-sm">没有账号？立即注册</button>
+        </div>
+      </form>
+      
+      <!-- 注册表单（默认隐藏） -->
+      <form id="registerForm" class="space-y-4 hidden">
+        <div>
+          <label class="block text-gray-700 mb-2">用户名</label>
+          <input type="text" id="registerUsername" class="w-full px-4 py-2 border-2 border-[#212121] rounded-lg focus:outline-none focus:border-primary" placeholder="请输入用户名" required>
+        </div>
+        <div>
+          <label class="block text-gray-700 mb-2">密码</label>
+          <div class="relative">
+            <input type="password" id="registerPassword" class="w-full px-4 py-2 border-2 border-[#212121] rounded-lg focus:outline-none focus:border-primary" placeholder="请输入密码（至少 6 位）" required>
+            <button type="button" id="toggleRegisterPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-gray-700 mb-2">确认密码</label>
+          <div class="relative">
+            <input type="password" id="confirmPassword" class="w-full px-4 py-2 border-2 border-[#212121] rounded-lg focus:outline-none focus:border-primary" placeholder="请再次输入密码" required>
+            <button type="button" id="toggleConfirmPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-4">
+          <button type="submit" class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-green-600 border-2 border-[#212121]">注册</button>
+          <button type="button" onclick="showLogin()" class="flex-1 bg-gray-200 py-2 rounded-lg hover:bg-gray-300 border-2 border-[#212121]">返回登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // 管理员权限检查
+    function checkAdminAndOpen(type) {
+      const user = localStorage.getItem('user');
+      if (!user) {
+        alert('请先登录管理员账号');
+        openModal('login');
+        return;
+      }
+      try {
+        const userData = JSON.parse(user);
+        if (userData.role === 'admin') {
+          openModal(type);
+        } else {
+          alert('权限不足，仅管理员可添加内容');
+        }
+      } catch (e) {
+        alert('请先登录管理员账号');
+        openModal('login');
+      }
+    }
+    
+    // 加载保存的头像
+    function loadSavedAvatar() {
+      // 优先加载管理员头像（大头像）
+      const adminAvatar = localStorage.getItem('adminAvatar');
+      if (adminAvatar) {
+        const img = document.getElementById('profileAvatar');
+        if (img) {
+          img.src = adminAvatar;
+        }
+      }
+    }
+    
+    // 加载管理员头像（从云端）
+    async function loadAdminAvatar() {
+      try {
+        const response = await fetch('/api/avatar/admin');
+        const result = await response.json();
+        
+        if (result.success && result.url) {
+          const img = document.getElementById('profileAvatar');
+          img.src = result.url;
+          
+          // 缓存到本地
+          localStorage.setItem('adminAvatar', result.url);
+        }
+      } catch (error) {
+        console.log('无法加载云端头像，使用本地缓存');
+      }
+    }
+    
+    // 使文字可编辑（管理员专用）
+    function enableEditMode() {
+      const editableElements = document.querySelectorAll('.editable-text');
+      editableElements.forEach(el => {
+        el.contentEditable = 'true';
+        el.classList.add('border-2', 'border-dashed', 'border-blue-400', 'p-1');
+        el.style.cursor = 'text';
+        
+        el.addEventListener('blur', function() {
+          el.classList.remove('border-2', 'border-dashed', 'border-blue-400', 'p-1');
+          el.style.cursor = 'default';
+          el.contentEditable = 'false';
+          
+          // 保存修改到云端
+          saveTextToCloud(el);
+        });
+        
+        el.addEventListener('click', function(e) {
+          e.stopPropagation();
+        });
+      });
+    }
+    
+    // 保存文字到云端
+    async function saveTextToCloud(element) {
+      const key = element.getAttribute('data-edit-key');
+      const content = element.innerHTML;
+      
+      try {
+        const response = await fetch('/api/user/profile', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            [key]: content
+          })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          console.log('保存到云端成功');
+        }
+      } catch (error) {
+        console.error('保存失败:', error);
+        // 保存到本地作为备份
+        localStorage.setItem('customText_' + key, content);
+      }
+    }
+    
+    // 加载保存的文字内容（从云端）
+    async function loadSavedTexts() {
+      const user = localStorage.getItem('user');
+      if (!user) {
+        // 未登录，从本地加载
+        const editableElements = document.querySelectorAll('.editable-text');
+        editableElements.forEach(el => {
+          const key = el.getAttribute('data-edit-key');
+          if (key) {
+            const savedText = localStorage.getItem('customText_' + key);
+            if (savedText) {
+              el.innerHTML = savedText;
+            }
+          }
+        });
+        return;
+      }
+      
+      try {
+        const userData = JSON.parse(user);
+        const response = await fetch(`/api/user/profile/${userData.id}`);
+        const result = await response.json();
+        
+        if (result.success && result.data) {
+          // 从云端加载数据
+          const editableElements = document.querySelectorAll('.editable-text');
+          editableElements.forEach(el => {
+            const key = el.getAttribute('data-edit-key');
+            if (key && result.data[key]) {
+              el.innerHTML = result.data[key];
+            }
+          });
+        }
+      } catch (error) {
+        console.log('从云端加载失败，使用本地数据');
+      }
+    }
+    
+    // 切换编辑模式
+    function toggleEditMode() {
+      const user = localStorage.getItem('user');
+      if (!user) {
+        alert('请先登录管理员账号');
+        return;
+      }
+      
+      try {
+        const userData = JSON.parse(user);
+        if (userData.role !== 'admin') {
+          alert('仅管理员可以编辑内容');
+          return;
+        }
+        
+        const editableElements = document.querySelectorAll('.editable-text');
+        const isEditing = editableElements[0]?.contentEditable === 'true';
+        
+        if (isEditing) {
+          // 关闭编辑模式
+          editableElements.forEach(el => {
+            el.contentEditable = 'false';
+            el.classList.remove('border-2', 'border-dashed', 'border-blue-400', 'p-1');
+            el.style.cursor = 'default';
+          });
+          alert('已退出编辑模式');
+        } else {
+          // 开启编辑模式
+          enableEditMode();
+          alert('已进入编辑模式，点击文字即可修改，点击空白处保存');
+        }
+      } catch (e) {
+        alert('请先登录管理员账号');
+      }
+    }
+    
+    // 显示注册表单
+    function showRegister() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.remove('hidden');
+      document.getElementById('modalTitle').textContent = '注册';
+    }
+    
+    // 显示登录表单
+    function showLogin() {
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('modalTitle').textContent = '登录';
+    }
+    
+    // 首页特定功能
+    document.addEventListener('DOMContentLoaded', () => {
+      // 先加载本地缓存头像
+      loadSavedAvatar();
+      // 再尝试从云端加载管理员头像
+      loadAdminAvatar();
+      
+      // 加载保存的文字内容
+      loadSavedTexts();
+      
+      // 刷新按钮
+      const refreshBtn = document.getElementById('refreshBtn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+          const icon = refreshBtn.querySelector('i');
+          icon.classList.add('fa-spin');
+          setTimeout(() => {
+            location.reload();
+          }, 500);
+        });
+      }
+      
+      // 加载卡片预览数据
+      loadCardPreviews();
+    });
+    
+    // 检查管理员状态并显示上传提示
+    function checkAdminStatus() {
+      const user = localStorage.getItem('user');
+      if (user) {
+        try {
+          const userData = JSON.parse(user);
+          if (userData.role === 'admin') {
+            // 可以在这里添加管理员专属功能
+            console.log('管理员已登录');
+          }
+        } catch (e) {
+          console.error('解析用户信息失败');
+        }
+      }
+    }
+    
+    // 加载卡片预览
+    async function loadCardPreviews() {
+      try {
+        // 日程预览
+        const scheduleRes = await fetch('/api/schedule?limit=1');
+        if (scheduleRes.ok) {
+          const scheduleData = await scheduleRes.json();
+          if (scheduleData.length > 0) {
+            const event = scheduleData[0];
+            const days = calculateDays(event.startDate);
+            document.getElementById('schedulePreview').innerHTML = `
+              <div class="text-sm font-bold">${event.title}</div>
+              <div class="text-xs text-gray-500 mt-1">倒计时：${days}天</div>
+            `;
+          }
+        }
+        
+        // 动态预览
+        const momentsRes = await fetch('/api/moments?limit=1');
+        if (momentsRes.ok) {
+          const momentsData = await momentsRes.json();
+          if (momentsData.length > 0) {
+            const moment = momentsData[0];
+            document.getElementById('momentsPreview').innerHTML = `
+              <div class="text-sm">${moment.content.substring(0, 30)}${moment.content.length > 30 ? '...' : ''}</div>
+              <div class="text-xs text-gray-500 mt-1">${formatDate(moment.createdAt)}</div>
+            `;
+          }
+        }
+        
+        // 音乐预览
+        const musicRes = await fetch('/api/music?limit=1');
+        if (musicRes.ok) {
+          const musicData = await musicRes.json();
+          if (musicData.length > 0) {
+            const music = musicData[0];
+            document.getElementById('musicPreview').innerHTML = `
+              <div class="text-sm font-bold">${music.title}</div>
+              <div class="text-xs text-gray-500 mt-1">${music.artist || '未知艺术家'}</div>
+            `;
+          }
+        }
+        
+        // 徒步预览
+        const hikingRes = await fetch('/api/hiking?limit=1');
+        if (hikingRes.ok) {
+          const hikingData = await hikingRes.json();
+          if (hikingData.length > 0) {
+            const hike = hikingData[0];
+            document.getElementById('hikingPreview').innerHTML = `
+              <div class="text-sm font-bold">${hike.title}</div>
+              <div class="text-xs text-gray-500 mt-1">${hike.date || '未知日期'}</div>
+            `;
+          }
+        }
+        
+        // 相册预览
+        const albumRes = await fetch('/api/album?limit=1');
+        if (albumRes.ok) {
+          const albumData = await albumRes.json();
+          if (albumData.length > 0) {
+            const photo = albumData[0];
+            document.getElementById('albumPreview').innerHTML = `
+              <img src="${photo.url}" alt="${photo.title}" class="w-full h-20 object-cover rounded">
+              <div class="text-xs text-gray-500 mt-1">${photo.title}</div>
+            `;
+          }
+        }
+        
+        // 文档预览
+        const docsRes = await fetch('/api/documents?limit=1');
+        if (docsRes.ok) {
+          const docsData = await docsRes.json();
+          if (docsData.length > 0) {
+            const doc = docsData[0];
+            document.getElementById('documentsPreview').innerHTML = `
+              <div class="text-sm font-bold">${doc.title}</div>
+              <div class="text-xs text-gray-500 mt-1">${doc.category || '未分类'}</div>
+            `;
+          }
+        }
+      } catch (error) {
+        console.log('使用默认预览数据（API 未就绪）');
+      }
+    }
+    
+    // 清除缓存
+    function clearCache() {
+      if (confirm('确定要清除缓存吗？这将清除本地存储的所有数据。')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        alert('缓存已清除！页面将刷新。');
+        location.reload();
+      }
+    }
+    
+    // 计算天数
+    function calculateDays(targetDate) {
+      const now = new Date();
+      const target = new Date(targetDate);
+      const diff = target - now;
+      return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    }
+  </script>
+</body>
+</html>
